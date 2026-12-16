@@ -65,7 +65,7 @@
   /* ---------- Pages ---------- */
   /* Only the current page shows. It slides in from the side you're heading towards. */
   .page { display: none; padding-top: 0; padding-bottom: 120px; }
-  .page.on { display: block; animation: turn .4s cubic-bezier(.2, .8, .3, 1); }
+  .page.on { display: block; animation: turn .22s cubic-bezier(.2, .8, .3, 1); }
   @keyframes turn { from { opacity: 0; transform: translateX(var(--from, 0)); } }
 
   .prose p + p { margin-top: 18px; }
@@ -119,16 +119,16 @@
   .go a { line-height: 44px; }
 
   /* Every other page: a bar along the bottom, with a ribbon bookmark that slides to the page you're on */
-  #bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--soft); padding-bottom: env(safe-area-inset-bottom); transition: transform .35s, visibility .35s; }
+  #bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--soft); padding-bottom: env(safe-area-inset-bottom); transition: transform .22s, visibility .22s; }
   [data-page="home"] #bar { transform: translateY(120%); visibility: hidden; }
   #links { position: relative; display: flex; width: max-content; margin: 0 auto; padding: 0; list-style: none; }
-  #links a { position: relative; display: block; padding: 0 clamp(6px, 2vw, 20px); font: 400 clamp(11px, 3.5vw, 15px)/60px var(--type); color: var(--text); text-decoration: none; transition: color .25s, transform .2s; }
+  #links a { position: relative; display: block; padding: 0 clamp(6px, 2vw, 20px); font: 400 clamp(11px, 3.5vw, 15px)/60px var(--type); color: var(--text); text-decoration: none; transition: color .15s, transform .15s; }
   @media (max-width: 640px) { #links .more { display: none; } }   /* only room for "Books" on a phone */
   #links a:not([aria-current]):hover { transform: translateY(-4px); color: var(--pop); }
   #links a[aria-current] { color: var(--on-pop); }
   #links a:focus-visible { outline-offset: -6px; }
   #links a[aria-current]:focus-visible { outline-color: var(--on-pop); }
-  #ribbon { position: absolute; top: -8px; left: 0; height: 64px; background: var(--pop); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); transition: left .45s cubic-bezier(.3, 1.35, .5, 1), width .45s; }
+  #ribbon { position: absolute; top: -8px; left: 0; height: 64px; background: var(--pop); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); transition: transform .28s cubic-bezier(.3, 1.25, .5, 1); }
 
   @media (max-width: 480px) { html:not([data-page="home"]) .top .out { display: none; } }   /* no room next to the name */
 
@@ -145,11 +145,13 @@
   /* Using the keyboard? Outline the open book rather than the whole shelf */
   #shelf:focus-visible { outline: none; }
   #shelf:focus-visible [aria-selected="true"] .front { outline: 3px solid var(--pop); outline-offset: -3px; }
-  .book, .book > div { position: absolute; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.25, .8, .3, 1); }
+  /* All the books share one 3D space, so the browser works out which is in front, even while they move */
+  #row { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .book, .book > div { position: absolute; transform-style: preserve-3d; transition: transform var(--time, .32s) var(--ease); }
   .book { left: 50%; bottom: 30px; width: var(--t); height: var(--h); cursor: var(--dot-link); }
   .book > div { inset: 0; transform-origin: 100% 50%; }
-  .book:hover > div { transform: translateY(-8px); }
-  .book[aria-selected="true"] > div { transform: rotateY(-76deg); }
+  .book:hover > div { transform: translateY(-8px); transition-duration: .2s; }
+  .book[aria-selected="true"] > div { transform: rotateY(-76deg); transition-duration: var(--time, .32s); }
   .book[aria-selected="true"] { cursor: var(--dot); }
   .spine, .front, .back { position: absolute; top: 0; height: 100%; background: var(--c); color: var(--ink); overflow: hidden; }
   .spine { left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 0; writing-mode: vertical-rl; font: 500 var(--fs)/1.1 var(--head); background-image: linear-gradient(90deg, rgba(0,0,0,.2), transparent 22% 78%, rgba(0,0,0,.16)); }
@@ -180,7 +182,7 @@
   .sleeve b { font: 500 20px/1.08 var(--head); letter-spacing: -.01em; text-wrap: balance; }
   .sleeve small { font: 400 12px/1.4 var(--type); }
   .sleeve svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 32%; fill: none; stroke: currentColor; stroke-width: 2; opacity: .6; }
-  .disc { position: absolute; top: 4%; right: 0; height: 92%; aspect-ratio: 1; border-radius: 50%; transform: translateX(13%); transition: transform .6s cubic-bezier(.2, .8, .3, 1);
+  .disc { position: absolute; top: 4%; right: 0; height: 92%; aspect-ratio: 1; border-radius: 50%; transform: translateX(13%); transition: transform .4s cubic-bezier(.2, .8, .3, 1);
     background: radial-gradient(circle, var(--bg) 0 7%, #8a909c 7.5% 8.5%, rgba(255,255,255,.75) 9% 17%, rgba(0,0,0,.25) 17.5% 18.5%, transparent 19%),
       repeating-radial-gradient(circle, rgba(0,0,0,.05) 0 1px, transparent 1px 3px),
       conic-gradient(from 30deg, #dfe3ea, #b4c0f0, #e9e2b8, #bfe0cf, #dfe3ea, #a9b0bd, #dfe3ea, #c7b8e6, #e8d3b4, #b5dcd6, #dfe3ea, #a9b0bd, #dfe3ea); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
@@ -398,7 +400,7 @@
 <section class="page" data-name="bookshelf">
   <div class="wrap" style="padding-top:0"><h1>Bookshelf</h1>
     <p>Books I’ve read on work, AI and building products.</p></div>
-  <div id="shelf" role="listbox" aria-label="Books" tabindex="0"></div>
+  <div id="shelf" role="listbox" aria-label="Books" tabindex="0"><div id="row" role="presentation"></div></div>
   <div class="turn"><button id="prev">← Back</button><span id="now" aria-live="polite"></span><button id="next">Next →</button></div>
   <div class="wrap">
     <div id="wave" aria-hidden="true"></div>
@@ -519,7 +521,7 @@
     const a = links.find(l => l.hasAttribute('aria-current'));
     if (!a) return;
     ribbon.style.transition = slide ? '' : 'none';
-    ribbon.style.left = a.parentNode.offsetLeft + 'px';
+    ribbon.style.transform = `translateX(${a.parentNode.offsetLeft}px)`;
     ribbon.style.width = a.offsetWidth + 'px';
   };
 
@@ -529,7 +531,7 @@
     if (to === was) return;
     at = to;
     const page = pages[to], name = page.dataset.name, title = page.querySelector('h1');
-    root.style.setProperty('--from', was === null ? '0' : to > was ? '70px' : '-70px');
+    root.style.setProperty('--from', was === null ? '0' : to > was ? '24px' : '-24px');
     root.dataset.page = name;
     pages.forEach(p => p.classList.toggle('on', p === page));
     links.forEach(a => a.hash === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -550,7 +552,7 @@
   const $ = id => document.getElementById(id), shelf = $('shelf');
   const books = JSON.parse($('data').textContent).map(([title, author]) => ({ title, author }));
   const n = books.length;
-  let at = 0;   // which book is facing out
+  let at = 0, sized = 0;   // which book is facing out, and the scale the books were last sized for
 
   // Cover colors, [background, text]. Stepping by 3 keeps neighbors from matching.
   const colors = [['#1a2a6c', '#f1f2ea'], ['#a9b665', '#1a2312'], ['#f5f3e6', '#0f1738'], ['#3a5490', '#ffffff'],
@@ -578,7 +580,7 @@
     el.querySelector('.spine small').textContent = b.author.split(' ').at(-1);
     el.querySelector('.front small').textContent = b.author;
     el.onclick = () => { if (!swiped) show(i); };
-    shelf.append(el);
+    $('row').append(el);
   });
 
   // The divider: 61 bars, dots at the ends and tallest in the middle
@@ -601,35 +603,62 @@
   });
 
   // Line the books up on either side of the one facing out. The shelf loops, so there's no first or last.
-  const layout = () => {
+  const ease = 'cubic-bezier(.3, .3, .1, 1)', calm = matchMedia('(prefers-reduced-motion: reduce)');
+  shelf.style.setProperty('--ease', ease);
+  const layout = (step = 0) => {   // step: how many places the shelf is moving, and which way
     const k = innerWidth < 640 ? .82 : 1, cover = 236 * k;
-    shelf.style.setProperty('--tall', 352 * k + 'px');
-    const place = (b, x, d) => {
-      // A book going round from one end of the shelf to the other fades in there instead of flying across
-      const jump = Math.abs(x - b.x) > 400 * k; b.x = x;
-      if (jump) { b.el.style.transition = 'none'; b.el.animate({ opacity: [0, 1] }, 400); }
-      b.el.style.zIndex = n - d;   // books nearer the middle sit in front of the ones further out
-      b.el.style.transform = `translateX(${x}px)`;
-      b.el.style.visibility = Math.abs(x) > innerWidth / 2 + 500 ? 'hidden' : '';   // don't draw what's off screen
-      b.el.style.setProperty('--t', b.t * k + 'px'); b.el.style.setProperty('--h', b.h * k + 'px'); b.el.style.setProperty('--w', cover + 'px');
-      if (jump) { b.el.offsetWidth; b.el.style.transition = ''; }
-    };
-    place(books[at], -cover / 2 - books[at].t * k, 0);
+    // Sizes only change when the window crosses the phone width, so don't redo them on every click
+    if (k !== sized) {
+      sized = k; shelf.style.setProperty('--tall', 352 * k + 'px'); shelf.style.setProperty('--w', cover + 'px');
+      books.forEach(b => { b.el.style.setProperty('--t', b.t * k + 'px'); b.el.style.setProperty('--h', b.h * k + 'px'); });
+    }
+    // Where every book should end up: the open one in the middle, the rest outwards on both sides
+    const to = new Map([[books[at], -cover / 2 - books[at].t * k]]);
     let right = cover / 2 + 56 * k, left = -right;
     for (let d = 1; d <= n / 2; d++) {
       const r = books[(at + d) % n], l = books[(at - d + n) % n];
-      place(r, right, d); right += (r.t + 16) * k;
-      if (l !== r) { left -= l.t * k; place(l, left, d); left -= 16 * k; }
+      to.set(r, right); right += (r.t + 16) * k;
+      if (l !== r) { left -= l.t * k; to.set(l, left); left -= 16 * k; }
     }
+    // Most books just slide. The ones going round from one end of the shelf to the other can't, so they slide out
+    // with their neighbors while fading, then slide in at the other end.
+    const round = b => Math.sign(to.get(b) - b.x) === Math.sign(step);
+    const slid = books.filter(b => step && !round(b)).map(b => Math.abs(to.get(b) - b.x));
+    const shift = -Math.sign(step) * Math.min(...slid), time = Math.min(320 + 35 * (Math.abs(step) - 1), 480);
+    shelf.style.setProperty('--time', time + 'ms');
+    books.forEach(b => {
+      const x = to.get(b), el = b.el, far = innerWidth / 2 + 500, move = v => `translateX(${v}px)`, faces = [...el.firstChild.children];
+      // Clicked again while this book was still going round? Carry on from wherever it's got to, so it never skips.
+      const busy = el.getAnimations({ subtree: true }).filter(a => a.id === 'loop');
+      const going = step && round(b), own = (going || busy.length) && !calm.matches;
+      const now = own && new DOMMatrix(getComputedStyle(el).transform).m41, seen = own && getComputedStyle(faces[0]).opacity;
+      busy.forEach(a => a.cancel());
+      if (own) el.style.transition = 'none';
+      el.style.transform = move(x);
+      el.style.visibility = Math.abs(x) > far && !(Math.abs(b.x) < far) ? 'hidden' : '';   // don't draw what's off screen
+      if (own) {
+        el.offsetWidth; el.style.transition = '';
+        const how = { duration: time, easing: ease, id: 'loop' };
+        const across = (going && Math.abs(x - now) > 400 * k) || Math.abs(x - now) > 700 * k;   // has to cross the whole shelf
+        el.animate(across ? [{ transform: move(now) }, { transform: move(now + shift / 2), offset: .5 }, { transform: move(x - shift / 2), offset: .5 }, { transform: move(x) }]
+                          : [{ transform: move(now) }, { transform: move(x) }], how);
+        // Fade the sides of the book, never the book itself: browsers flatten a 3D object while it's see-through
+        faces.forEach(f => f.animate(across ? [{ opacity: seen }, { opacity: 0, offset: .5 }, { opacity: 1 }] : [{ opacity: seen }, { opacity: 1 }], how));
+      }
+      b.x = x;
+    });
   };
 
   const show = i => {
-    at = (i + n) % n;
+    const next = (i + n) % n;
+    let step = (next - at + n) % n;
+    if (step > n / 2) step -= n;   // go the short way round
+    at = next;
     const b = books[at];
     books.forEach(o => o.el.setAttribute('aria-selected', o === b));
     shelf.setAttribute('aria-activedescendant', b.el.id);
     $('now').textContent = b.title + ' by ' + b.author;
-    layout();
+    layout(step);
   };
 
   $('prev').onclick = () => show(at - 1);
@@ -649,7 +678,7 @@
   });
   ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { from = null; setTimeout(() => swiped = false); }));
 
-  addEventListener('resize', layout);
+  addEventListener('resize', () => layout());
   show(0);
 }
 </script>
