@@ -639,19 +639,15 @@
     if (step) { e.preventDefault(); show(at + step); }
   };
 
-  // Swipe, drag or scroll sideways: one book per 55px of movement
-  let from = null, swiped = false, rolled = 0;
-  shelf.onpointerdown = e => { from = e.clientX; swiped = false; };
+  // On a touch screen, each swipe moves one book. There's no sideways scrolling or mouse dragging on purpose:
+  // one flick skipped a dozen books and cut every slide short, which felt clunky.
+  let from = null, swiped = false;
+  shelf.onpointerdown = e => { swiped = false; from = e.pointerType === 'touch' ? e.clientX : null; };
   addEventListener('pointermove', e => {
-    if (from === null || Math.abs(e.clientX - from) < 55) return;
-    swiped = true; show(at + (e.clientX < from ? 1 : -1)); from = e.clientX;
+    if (from === null || Math.abs(e.clientX - from) < 40) return;
+    swiped = true; show(at + (e.clientX < from ? 1 : -1)); from = null;
   });
   ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { from = null; setTimeout(() => swiped = false); }));
-  shelf.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // normal up/down scrolling still moves the page
-    e.preventDefault(); rolled += e.deltaX;
-    if (Math.abs(rolled) > 55) { show(at + Math.sign(rolled)); rolled = 0; }
-  }, { passive: false });
 
   addEventListener('resize', layout);
   show(0);
