@@ -56,7 +56,6 @@
   .page:not([data-name="home"]) h1 { font-size: clamp(38px, 5vw, 52px); margin: 28px 0 12px; }
   h1[tabindex]:focus { outline: none; }
   a { color: var(--pop); text-underline-offset: 3px; }
-  .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; margin-top: 28px; border-radius: 6px; background: var(--pop); color: var(--on-pop); font-weight: 600; font-size: 16px; text-decoration: none; }
   .small { font: 400 14px/1.5 var(--type); margin-top: 14px; color: var(--soft); }
   button { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 400 14px var(--type); }
   button:hover { text-decoration: underline; }
@@ -88,6 +87,8 @@
 
   /* Projects and Resume: the title row echoes the contents page, with the year where the page number goes */
   h2 { font: 400 14px var(--type); color: var(--soft); margin: 56px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--soft); }
+  /* Podcasts gets the same big header as Bookshelf above it */
+  h2.big { font: 500 clamp(38px, 5vw, 52px)/1.02 var(--head); letter-spacing: -.025em; color: inherit; margin: 32px 0 12px; padding: 0; border: 0; }
   /* Highlights at the top of Projects: cards styled like the book covers, then the big numbers */
   .covers, .nums { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 15px; line-height: 1.45; }
   .covers li { min-height: 148px; padding: 18px 16px 16px 24px; border-radius: 3px; background: var(--c) linear-gradient(90deg, rgba(0,0,0,.2), transparent 4%, rgba(0,0,0,.14) 6%, transparent 8%); color: var(--ink); }
@@ -122,6 +123,7 @@
   [data-page="home"] #bar { transform: translateY(120%); visibility: hidden; }
   #links { position: relative; display: flex; width: max-content; margin: 0 auto; padding: 0; list-style: none; }
   #links a { position: relative; display: block; padding: 0 clamp(6px, 2vw, 20px); font: 400 clamp(11px, 3.5vw, 15px)/60px var(--type); color: var(--text); text-decoration: none; transition: color .25s, transform .2s; }
+  @media (max-width: 640px) { #links .more { display: none; } }   /* only room for "Books" on a phone */
   #links a:not([aria-current]):hover { transform: translateY(-4px); color: var(--pop); }
   #links a[aria-current] { color: var(--on-pop); }
   #links a:focus-visible { outline-offset: -6px; }
@@ -133,8 +135,6 @@
   /* ---------- Bookshelf ---------- */
   /* The open book's cover already shows its title and author, so this copy is only for screen readers */
   #now { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* When I finished it, and my rating, sit under the cover. Fixed width, so Back and Next don't move. */
-  #byline { width: 150px; margin: 0; min-height: 3em; display: grid; place-content: center; text-align: center; white-space: pre-line; }
   .turn { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; }
   .turn button { padding: 0 16px; }
 
@@ -161,7 +161,33 @@
   .front svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .55; }
   .back { left: 0; background-image: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)); }
 
-  @media (prefers-reduced-motion: reduce) { .page.on { animation: none; } .book, .book > div, #bar, #links a, #ribbon { transition: none !important; } }
+  /* Divider between books and podcasts: the contents page's dotted line, swelling into a sound wave.
+     It plays for a few seconds when it scrolls into view, then rests. */
+  #wave { display: flex; align-items: center; justify-content: space-between; height: 72px; margin-top: 36px; }
+  #wave i { width: 3px; height: var(--h); border-radius: 2px; background: var(--pop); opacity: var(--o); }
+  #wave.play i { animation: beat .9s ease-in-out calc(var(--n) * -.13s) 4; }
+  @keyframes beat { 50% { transform: scaleY(.35); } }
+
+  /* Podcasts: 90s CD cases. The disc always peeks out on the right, then slides out and spins when you point at it. */
+  #cds { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 64px; }
+  .cd { position: relative; display: block; aspect-ratio: 1.12; text-decoration: none; }
+  .case { position: absolute; inset: 0; display: flex; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; overflow: hidden; background: var(--c); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.22); }
+  /* The ridged black strip down the left side of the case */
+  .case::before { content: ""; flex: 0 0 11%; background: linear-gradient(90deg, rgba(255,255,255,.2), transparent 35%, rgba(0,0,0,.5)), repeating-linear-gradient(#23262d 0 3px, #14161b 3px 6px); }
+  /* Light catching the clear plastic */
+  .case::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.34), rgba(255,255,255,.07) 30%, transparent 30.5% 62%, rgba(255,255,255,.12) 62.5% 72%, transparent 72.5%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); }
+  .sleeve { position: relative; flex: 1; min-width: 0; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 5px; }
+  .sleeve b { font: 500 20px/1.08 var(--head); letter-spacing: -.01em; text-wrap: balance; }
+  .sleeve small { font: 400 12px/1.4 var(--type); }
+  .sleeve svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 32%; fill: none; stroke: currentColor; stroke-width: 2; opacity: .6; }
+  .disc { position: absolute; top: 4%; right: 0; height: 92%; aspect-ratio: 1; border-radius: 50%; transform: translateX(13%); transition: transform .6s cubic-bezier(.2, .8, .3, 1);
+    background: radial-gradient(circle, var(--bg) 0 7%, #8a909c 7.5% 8.5%, rgba(255,255,255,.75) 9% 17%, rgba(0,0,0,.25) 17.5% 18.5%, transparent 19%),
+      repeating-radial-gradient(circle, rgba(0,0,0,.05) 0 1px, transparent 1px 3px),
+      conic-gradient(from 30deg, #dfe3ea, #b4c0f0, #e9e2b8, #bfe0cf, #dfe3ea, #a9b0bd, #dfe3ea, #c7b8e6, #e8d3b4, #b5dcd6, #dfe3ea, #a9b0bd, #dfe3ea); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .cd:hover .disc, .cd:focus-visible .disc { transform: translateX(42%) rotate(200deg); }
+  @media (max-width: 640px) { #cds { grid-template-columns: 1fr 1fr; gap: 28px 40px; padding-right: 20px; } .sleeve { padding: 9px 8px; gap: 3px; } .sleeve b { font-size: 17px; } .sleeve small { font-size: 11px; } .sleeve svg { height: 25%; } }
+
+  @media (prefers-reduced-motion: reduce) { .page.on, #wave.play i { animation: none; } .disc, .book, .book > div, #bar, #links a, #ribbon { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -183,10 +209,12 @@
 <section class="page wrap" data-name="about">
   <h1>About</h1>
   <div class="prose">
-    <p>I’m a senior product manager just outside Philadelphia, and I build AI tools that clinicians use every day.</p>
-    <p>I trained as a mechanical and biomedical engineer, then spent most of my career turning promising AI into products people can rely on at work. I’ve done that at startups, going from nothing to a first clinical site, and on an established product with thousands of users.</p>
-    <p>I like to stay hands-on. I prototype with Claude Code, so I can put something real in front of clinicians early and learn from what they do with it.</p>
-    <p>I played D1 tennis at Delaware. These days I keep up with my training in <a href="#projects">an app I built</a>, and I usually have <a href="#bookshelf">a book</a> going.</p>
+    <p>Hello! 👋🏻</p>
+    <p>I’m a Senior Product Manager just outside Philadelphia, working where healthcare and technology meet. My goal is to build tools that give clinicians time back and help patients get better care.</p>
+    <p>I studied Mechanical and Biomedical Engineering, and I’ve spent my career using that background to connect technical teams with clinical workflows. At both startups and established companies, I’ve built AI-driven products that cut documentation time and get clinicians the right data when they need it most.</p>
+    <p>I believe great products fit into how clinicians already work instead of forcing a new structure. That means watching their whole day, not just the time they spend in our tools, and understanding the full environment they work in. AI coding tools help me get even closer to that work. I can turn what I see into a prototype quickly, try it with clinicians, and build the product from scratch alongside them. I’m excited to see how AI keeps changing the way we build.</p>
+    <p>Outside of work, you’ll find me running, playing tennis, spending time with my family and our new son, or reading a wide variety of books. Here are <a href="#bookshelf">a few product books</a> I’ve really enjoyed.</p>
+    <p>Feel free to <a href="#contact">reach out</a> if you’d like to connect!</p>
   </div>
 </section>
 
@@ -199,7 +227,7 @@
   <!-- Each card is a type of product, with the technology behind it in the line below. Keep new ones the same. -->
   <ul class="covers">
     <li style="--c:#1a2a6c; --ink:#f1f2ea"><b>AI assistants</b>Agentic AI that books clinician visits and plans routes live</li>
-    <li style="--c:#d3b552; --ink:#1f1c0c"><b>Ambient scribes</b>AI that listens to behavioral health sessions and drafts the progress note</li>
+    <li style="--c:#d3b552; --ink:#1f1c0c"><b>Ambient scribes</b>AI that listens to behavioral health sessions and drafts progress notes</li>
     <li style="--c:#59692f; --ink:#ffffff"><b>Medical imaging</b>Computer vision that measures wounds from photos taken on a phone</li>
     <li style="--c:#afbdf5; --ink:#0f1738"><b>EHR integrations</b>FHIR and HL7 connections that sync both ways with Epic, Cerner and more</li>
     <li style="--c:#1f5a55; --ink:#ffffff"><b>Data products</b>Snowflake reporting that’s self-serve across 140+ customer connections</li>
@@ -210,9 +238,9 @@
   <!-- Each pill is the company where the number comes from -->
   <ul class="nums">
     <li><span class="pill">Radicle Health</span><b>Under 5%</b>word error rate when AI transcribes a standard behavioral health session</li>
-    <li><span class="pill">Radicle Health</span><b>30%</b>lower cost to produce an AI progress note</li>
-    <li><span class="pill">Net Health</span><b>48.5%</b>lower error rate with AI wound imaging than measuring by hand</li>
-    <li><span class="pill">Net Health</span><b>12–15 sec</b>to scan and measure a wound that wraps around a limb, down from minutes</li>
+    <li><span class="pill">Radicle Health</span><b>30%</b>cost reduction in the AI transcription pipeline, with no loss in quality</li>
+    <li><span class="pill">Net Health</span><b>49%</b>lower error rate with AI wound imaging than measuring by hand</li>
+    <li><span class="pill">Net Health</span><b>12–15 sec</b>to scan and measure a complex wound, down from minutes</li>
   </ul>
 
   <h2>At work</h2>
@@ -232,7 +260,7 @@
     <dl>
       <div><dt>Problem</dt><dd>Ambient AI can listen to a behavioral health session and draft the note, but only if clinicians can trust what it writes.</dd></div>
       <div><dt>Approach</dt><dd>I used Claude Code to find where the pipeline was losing accuracy, led the move to a new transcription setup, and built an AI tool that scores note quality.</dd></div>
-      <div><dt>Impact</dt><dd>Word error rate <b>under 5%</b> on standard sessions, at <b>30% lower cost</b>.</dd></div>
+      <div><dt>Impact</dt><dd>Word error rate <b>under 5%</b> on standard sessions, with a <b>30% cost reduction</b> and no loss in quality.</dd></div>
     </dl>
   </article>
 
@@ -241,8 +269,8 @@
     <p class="small">Tissue Health Plus / Senior product manager / Web and mobile</p>
     <dl>
       <div><dt>Problem</dt><dd>Value-based care rewards healing over visit volume. A new startup needed a product to help clinicians deliver it for high-risk wound patients.</dd></div>
-      <div><dt>Approach</dt><dd>I led it from zero to launch on mobile and web. I defined how the AI turns a patient’s risk level into a care plan, and added shared charting so clinicians and medical assistants could document together.</dd></div>
-      <div><dt>Impact</dt><dd>Launched to <b>30 to 40 clinicians</b> at the first site, saving <b>several minutes a visit</b>.</dd></div>
+      <div><dt>Approach</dt><dd>I led it from zero to launch on mobile and web, including AI care plans based on each patient’s risk. I also built a workflow for Cellular Tissue Products, the skin substitutes used on hard-to-heal wounds. Its AI guidance helped clinicians see when one was necessary and what it took to get it reimbursed.</dd></div>
+      <div><dt>Impact</dt><dd>Even in a limited launch to <b>30 to 40 clinicians</b>, the workflow led to <b>significant savings</b> by avoiding denied claims and unnecessary treatments.</dd></div>
     </dl>
   </article>
 
@@ -250,9 +278,9 @@
     <h3><span>Circumferential wound imaging</span><i></i><small>2021 – 2025</small></h3>
     <p class="small">Net Health | Tissue Analytics / Product manager / Web, iOS and Android</p>
     <dl>
-      <div><dt>Problem</dt><dd>Wounds that wrap around an arm or leg don’t fit in one photo. Clinicians had to bend rulers around them, which was slow, inconsistent and uncomfortable for patients.</dd></div>
-      <div><dt>Approach</dt><dd>I led a phased build with data science and engineering. We tested video capture on site with clinicians and learned it was too slow, so we added a model on the phone that shows the image stitching together live, like taking a panorama. The full measurement then runs in the cloud.</dd></div>
-      <div><dt>Impact</dt><dd>Scanning and measuring a wound went from minutes to <b>12 to 15 seconds</b>, with a <b>48.5% lower error rate</b> than by hand. Results were accurate enough for the patient’s chart, and it helped close the company’s <b>biggest outpatient deal</b>.</dd></div>
+      <div><dt>Problem</dt><dd>Wounds that wrap around an arm or leg don’t fit in one photo. Clinicians had to use measuring tape, and each one did it differently, so the results were very inconsistent.</dd></div>
+      <div><dt>Approach</dt><dd>I led a phased build with data science and engineering. We tested video capture on site with clinicians and learned it was too slow, so we added a model on the phone that shows the image stitching together live, like taking a panorama.</dd></div>
+      <div><dt>Impact</dt><dd>Scanning and measuring a wound went from minutes to <b>12 to 15 seconds</b>, with a <b>49% lower error rate</b> than by hand. Wound care leaders approved the clinical quality of the stitched photos, and it helped close the company’s <b>biggest outpatient deal</b>.</dd></div>
     </dl>
     <p class="go"><a href="https://www.nethealth.com/blog/circumferential-imaging-wound-care-ai-innovation/" target="_blank" rel="noopener">See how it works on Net Health’s blog</a></p>
   </article>
@@ -371,15 +399,20 @@
   <div class="wrap" style="padding-top:0"><h1>Bookshelf</h1>
     <p>Books I’ve read on work, AI and building products.</p></div>
   <div id="shelf" role="listbox" aria-label="Books" tabindex="0"></div>
-  <div class="turn"><button id="prev">← Back</button><div aria-live="polite"><span id="now"></span><p class="small" id="byline"></p></div><button id="next">Next →</button></div>
+  <div class="turn"><button id="prev">← Back</button><span id="now" aria-live="polite"></span><button id="next">Next →</button></div>
+  <div class="wrap">
+    <div id="wave" aria-hidden="true"></div>
+    <h2 class="big">Podcasts</h2>
+    <p>Some of my favorite shows.</p>
+    <ul id="cds"></ul>
+  </div>
 </section>
 
 <section class="page wrap" data-name="contact">
   <h1>Contact</h1>
   <p>I’m always happy to talk about AI in healthcare or building products.</p>
-  <a class="btn" href="mailto:msfurr94@gmail.com">Email me</a>
-  <p class="small">msfurr94@gmail.com</p>
   <ul class="toc">
+    <li><a href="mailto:msfurr94@gmail.com"><span>Email</span><i></i><small>msfurr94@gmail.com</small></a></li>
     <li><a href="https://www.linkedin.com/in/mike-furr/" target="_blank" rel="noopener"><span>LinkedIn</span><i></i><small>mike-furr</small></a></li>
     <li><a href="https://github.com/mikefurr94" target="_blank" rel="noopener"><span>GitHub</span><i></i><small>mikefurr94</small></a></li>
   </ul>
@@ -393,28 +426,44 @@
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#resume">Resume</a></li>
-    <li><a href="#bookshelf">Bookshelf</a></li>
+    <li><a href="#bookshelf">Books<span class="more"> &amp; Podcasts</span></a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 </nav>
 
 <!-- The books on the shelf, newest first.
-     Each line is [title, author, "reading" or the month finished (blank if unknown), stars (0 if unrated)]. -->
+     Each line is [title, author]. -->
 <script type="application/json" id="data">
 [
-["I Am Not a Robot","Joanna Stern","2026-08",4],
-["Enshittification","Cory Doctorow","2026-04",3],
-["Make Time","Jake Knapp & John Zeratsky","2025-12",4],
-["The Score Takes Care of Itself","Bill Walsh","2025-10",3],
-["The Everything Store","Brad Stone","2025-07",2],
-["Inspired","Marty Cagan","2024-10",4],
-["Atomic Habits","James Clear","",0],
-["Range","David Epstein","",0],
-["Deep Work","Cal Newport","",0],
-["Essentialism","Greg McKeown","",0],
-["Grit","Angela Duckworth","",0],
-["Think Again","Adam Grant","",0],
-["Never Split the Difference","Chris Voss","",0]
+["I Am Not a Robot","Joanna Stern"],
+["Enshittification","Cory Doctorow"],
+["Make Time","Jake Knapp & John Zeratsky"],
+["The Score Takes Care of Itself","Bill Walsh"],
+["The Everything Store","Brad Stone"],
+["Inspired","Marty Cagan"],
+["Atomic Habits","James Clear"],
+["Range","David Epstein"],
+["Deep Work","Cal Newport"],
+["Essentialism","Greg McKeown"],
+["Grit","Angela Duckworth"],
+["Think Again","Adam Grant"],
+["Never Split the Difference","Chris Voss"]
+]
+</script>
+
+<!-- The podcasts, shown as CD cases. Each line is [name, host or maker, link]. -->
+<script type="application/json" id="podcasts">
+[
+["Machine Gods","Kevin Roose & Casey Newton","https://www.npr.org/podcasts/g-s1-143588/machine-gods"],
+["Lenny’s Podcast","Lenny Rachitsky","https://www.lennysnewsletter.com/podcast"],
+["Version History","David Pierce","https://www.theverge.com/version-history-podcast"],
+["Decoder","Nilay Patel","https://www.theverge.com/decoder-podcast-with-nilay-patel"],
+["Served","with Andy Roddick","https://servedpodcast.com/"],
+["What’s Your Problem?","Jacob Goldstein","https://www.pushkin.fm/podcasts/whats-your-problem"],
+["Armchair Expert","with Dax Shepard","https://armchairexpertpod.com/"],
+["The Journal.","The Wall Street Journal","https://podcasts.apple.com/us/podcast/the-journal/id1469394914"],
+["Hard Fork","The New York Times","https://podcasts.apple.com/us/podcast/hard-fork/id1528594034"],
+["Conan O’Brien Needs A Friend","Team Coco","https://teamcoco.com/podcasts/conan-obrien-needs-a-friend"]
 ]
 </script>
 <script>
@@ -499,7 +548,7 @@
 {
   // ---------- Bookshelf ----------
   const $ = id => document.getElementById(id), shelf = $('shelf');
-  const books = JSON.parse($('data').textContent).map(([title, author, when, stars]) => ({ title, author, when, stars }));
+  const books = JSON.parse($('data').textContent).map(([title, author]) => ({ title, author }));
   const n = books.length;
   let at = 0;   // which book is facing out
 
@@ -516,7 +565,7 @@
 
   books.forEach((b, i) => {
     const el = b.el = document.createElement('div');
-    const [c, ink] = colors[(i * 3) % colors.length], long = b.title.length > 26;
+    const [c, ink] = colors[(i * 3) % colors.length], long = b.title.length > 24;
     // Sizes vary a little so it looks like a real shelf. They're made up, not real page counts.
     b.t = (long ? 50 : 36) + (b.title.length * 7) % 13;
     b.h = 318 + (b.title.length * 11) % 34;
@@ -530,6 +579,25 @@
     el.querySelector('.front small').textContent = b.author;
     el.onclick = () => { if (!swiped) show(i); };
     shelf.append(el);
+  });
+
+  // The divider: 61 bars, dots at the ends and tallest in the middle
+  const wave = $('wave');
+  wave.innerHTML = Array.from({ length: 61 }, (_, i) => {
+    const mid = Math.max(0, 1 - Math.abs(i - 30) / 19) ** 1.2, h = 3 + 66 * mid * (.35 + .65 * Math.abs(Math.sin(i * 1.7)));
+    return `<i style="--h:${h.toFixed(1)}px; --o:${(.4 + .6 * Math.min(1, mid * 3)).toFixed(2)}; --n:${mid ? i % 7 : 0}"></i>`;
+  }).join('');
+  new IntersectionObserver(([e]) => wave.classList.toggle('play', e.isIntersecting), { threshold: 1 }).observe(wave);
+
+  // Podcasts. The covers get a sound wave, and a different one for each.
+  JSON.parse($('podcasts').textContent).forEach(([name, by, link], i) => {
+    const li = document.createElement('li'), [c, ink] = colors[(i * 3 + 6) % colors.length];
+    const wave = Array.from({ length: 19 }, (_, x) => { const h = 6 + 34 * Math.abs(Math.sin(x * .55 + i) * Math.cos(x * .23 + i * 2)); return `<path d="M${10 + x * 10} ${50 - h}V${50 + h}"/>`; }).join('');
+    li.innerHTML = `<a class="cd" target="_blank" rel="noopener"><span class="disc"></span><span class="case"><span class="sleeve"><b></b><small></small><svg viewBox="0 0 200 100" preserveAspectRatio="none">${wave}</svg></span></span></a>`;
+    const a = li.firstChild;
+    a.href = link; a.style.setProperty('--c', c); a.style.setProperty('--ink', ink);
+    a.querySelector('b').textContent = name; a.querySelector('small').textContent = by;
+    $('cds').append(li);
   });
 
   // Line the books up on either side of the one facing out. The shelf loops, so there's no first or last.
@@ -561,10 +629,6 @@
     books.forEach(o => o.el.setAttribute('aria-selected', o === b));
     shelf.setAttribute('aria-activedescendant', b.el.id);
     $('now').textContent = b.title + ' by ' + b.author;
-    const month = b.when && b.when !== 'reading' && new Date(b.when + '-15T12:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-    const bits = [b.when === 'reading' ? 'Reading now' : month ? 'Finished ' + month : 'Read'];
-    if (b.stars) bits.push('★'.repeat(b.stars) + '☆'.repeat(5 - b.stars));
-    $('byline').textContent = bits.join('\n');
     layout();
   };
 
