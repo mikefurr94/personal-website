@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mike Furr</title>
+<!-- My whole site in one file. Each section is its own page: the script shows one at a time, with a bar along
+     the bottom to move between them. Home is laid out like a book's contents page.
+     The bookshelf is inspired by stripe.press, and its list of books is near the bottom of this file. -->
+<!-- What people see when the link is shared or shows up in search -->
+<meta name="description" content="Senior product manager building AI products for clinicians and their patients.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mike Furr">
+<meta property="og:description" content="Senior product manager building AI products for clinicians and their patients.">
+<!-- Browser tab icon: the pine bookmark ribbon from the menu -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 2h18v28l-9-7-9 7z' fill='%231f5a55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Three fonts, one job each */
+    --head: Newsreader, Georgia, serif;                      /* name and section titles */
+    --body: "Instrument Sans", system-ui, sans-serif;        /* anything you read */
+    --type: "IBM Plex Mono", ui-monospace, monospace;        /* dates, labels, captions */
+
+    /* Field and Blueprint blended. Light is Field's stone page with Blueprint's navy text;
+       dark is a softened version of Blueprint's navy. Buttons and links are pine (--pop). */
+    color-scheme: light;
+    --bg: #efefe9; --text: #161d30; --soft: #5a6054; --pop: #1f5a55; --on-pop: #ffffff;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #141a29; --text: #ecece5; --soft: #a3a9b8; --pop: #8fc4b8; --on-pop: #141a29;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.6 var(--body); }
+  main { display: block; overflow-x: clip; }   /* so a page sliding in doesn't make the window scroll sideways */
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 0; }
+  .top { display: flex; align-items: center; gap: 20px; font: 400 14px var(--type); }
+  .top a { color: inherit; text-decoration: none; line-height: 44px; }
+  .top a:hover { text-decoration: underline; }
+  .top .me { margin-right: auto; font: 500 21px/44px var(--head); }
+  [data-page="home"] .me { visibility: hidden; }   /* the big name is right below it */
+  h1, p { margin: 0; }
+  h1 { font: 500 clamp(52px, 8vw, 92px)/1.02 var(--head); letter-spacing: -.025em; margin-top: 56px; }
+  .page:not([data-name="home"]) h1 { font-size: clamp(38px, 5vw, 52px); margin: 28px 0 12px; }
+  h1[tabindex]:focus { outline: none; }
+  a { color: var(--pop); text-underline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; margin-top: 28px; border-radius: 6px; background: var(--pop); color: var(--on-pop); font-weight: 600; font-size: 16px; text-decoration: none; }
+  .small { font: 400 14px/1.5 var(--type); margin-top: 14px; color: var(--soft); }
+  button { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 400 14px var(--type); cursor: pointer; }
+  button:hover { text-decoration: underline; }
+
+  :focus-visible { outline: 2px solid var(--pop); outline-offset: 4px; }
+
+  /* ---------- Pages ---------- */
+  /* Only the current page shows. It slides in from the side you're heading towards. */
+  .page { display: none; padding-top: 0; padding-bottom: 120px; }
+  .page.on { display: block; animation: turn .4s cubic-bezier(.2, .8, .3, 1); }
+  @keyframes turn { from { opacity: 0; transform: translateX(var(--from, 0)); } }
+
+  .prose p + p { margin-top: 18px; }
+
+  /* Home: a book's contents page. Contact uses the same rows for its links. */
+  .toc { list-style: none; margin: 40px 0 0; padding: 0; max-width: 460px; }
+  .toc a { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; text-decoration: none; color: var(--text); font: 500 21px/1.2 var(--head); }
+  .toc i { flex: 1; border-bottom: 2px dotted var(--soft); opacity: .6; }
+  .toc small { font: 400 14px var(--type); color: var(--soft); }
+  .toc a:hover { color: var(--pop); }
+
+  /* Projects and Resume: the title row echoes the contents page, with the year where the page number goes */
+  h2 { font: 400 14px var(--type); color: var(--soft); margin: 56px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--soft); }
+  /* Highlights at the top of Projects: cards styled like the book covers, then the big numbers */
+  .covers, .nums { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 15px; line-height: 1.45; }
+  .covers li { min-height: 148px; padding: 18px 16px 16px 24px; border-radius: 3px; background: var(--c) linear-gradient(90deg, rgba(0,0,0,.2), transparent 4%, rgba(0,0,0,.14) 6%, transparent 8%); color: var(--ink); }
+  .covers b, .nums b { display: block; font: 500 23px/1.15 var(--head); letter-spacing: -.01em; margin-bottom: 8px; }
+  .nums { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .nums b { font-size: 34px; color: var(--pop); white-space: nowrap; margin-bottom: 4px; }
+  .pill { display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid currentColor; font: 400 12px/1.5 var(--type); white-space: nowrap; }
+  @media (max-width: 640px) { .covers, .nums { grid-template-columns: 1fr 1fr; } .covers li { padding: 16px 12px 14px 20px; } .covers b { font-size: 21px; } }
+  .job { padding-top: 36px; }
+  .job h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; font: 500 clamp(22px, 6vw, 26px)/1.2 var(--head); letter-spacing: -.01em; }
+  .job i { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--soft); opacity: .6; }
+  .job h3 small { flex: none; font: 400 14px var(--type); letter-spacing: 0; color: var(--soft); }
+  .job .small { margin: 4px 0 10px; }
+  dl { margin: 18px 0 0; }
+  dl div { display: grid; grid-template-columns: 84px 1fr; gap: 0 16px; margin-top: 10px; }
+  dt { font: 400 14px/28.8px var(--type); color: var(--soft); }   /* same line height as the text beside it */
+  dd { margin: 0; }
+  .job b { font-weight: 600; }
+  .job dl div:last-child dt, .job b { color: var(--pop); }   /* the impact stands out when skimming */
+  @media (max-width: 560px) { dl div { grid-template-columns: 1fr; margin-top: 14px; } }
+  .job ul { margin: 0; padding-left: 20px; }
+  .job li { margin-top: 6px; }
+  .job li::marker { color: var(--pop); }
+  .brief { padding-top: 22px; }   /* one-line entries: earlier jobs and degrees */
+  .brief h3 { font-size: 21px; }
+  .brief .small { margin-bottom: 0; }
+  .go { margin-top: 6px; }
+  .go a { line-height: 44px; }
+
+  /* Every other page: a bar along the bottom, with a ribbon bookmark that slides to the page you're on */
+  #bar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--soft); padding-bottom: env(safe-area-inset-bottom); transition: transform .35s, visibility .35s; }
+  [data-page="home"] #bar { transform: translateY(120%); visibility: hidden; }
+  #links { position: relative; display: flex; width: max-content; margin: 0 auto; padding: 0; list-style: none; }
+  #links a { position: relative; display: block; padding: 0 clamp(6px, 2vw, 20px); font: 400 clamp(11px, 3.5vw, 15px)/60px var(--type); color: var(--text); text-decoration: none; transition: color .25s, transform .2s; }
+  #links a:not([aria-current]):hover { transform: translateY(-4px); color: var(--pop); }
+  #links a[aria-current] { color: var(--on-pop); }
+  #links a:focus-visible { outline-offset: -6px; }
+  #links a[aria-current]:focus-visible { outline-color: var(--on-pop); }
+  #ribbon { position: absolute; top: -8px; left: 0; height: 64px; background: var(--pop); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%); transition: left .45s cubic-bezier(.3, 1.35, .5, 1), width .45s; }
+
+  @media (max-width: 480px) { html:not([data-page="home"]) .top .out, [data-page="home"] .me { display: none; } [data-page="home"] .top { justify-content: flex-end; } }   /* no room next to the name */
+
+  /* ---------- Bookshelf ---------- */
+  /* The open book's cover already shows its title and author, so this copy is only for screen readers */
+  #now { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* When I finished it, and my rating, sit under the cover. Fixed width, so Back and Next don't move. */
+  #byline { width: 150px; margin: 0; min-height: 3em; display: grid; place-content: center; text-align: center; white-space: pre-line; }
+  .turn { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; }
+  .turn button { padding: 0 16px; }
+
+  /* The shelf is a small 3D scene. Each book is a spine with a front and back cover folded behind it;
+     picking a book swings it round so the front faces you. --w, --h and --t are its cover width,
+     height and thickness, set by the script. */
+  #shelf { position: relative; height: calc(var(--tall) + 70px); margin-top: 12px; overflow: hidden; perspective: 1300px; perspective-origin: 50% 45%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  /* Using the keyboard? Outline the open book rather than the whole shelf */
+  #shelf:focus-visible { outline: none; }
+  #shelf:focus-visible [aria-selected="true"] .front { outline: 3px solid var(--pop); outline-offset: -3px; }
+  .book, .book > div { position: absolute; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.25, .8, .3, 1); }
+  .book { left: 50%; bottom: 30px; width: var(--t); height: var(--h); cursor: pointer; }
+  .book > div { inset: 0; transform-origin: 100% 50%; }
+  .book:hover > div { transform: translateY(-8px); }
+  .book[aria-selected="true"] > div { transform: rotateY(-76deg); }
+  .book[aria-selected="true"] { cursor: default; }
+  .spine, .front, .back { position: absolute; top: 0; height: 100%; background: var(--c); color: var(--ink); overflow: hidden; }
+  .spine { left: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 0; writing-mode: vertical-rl; font: 500 var(--fs)/1.1 var(--head); background-image: linear-gradient(90deg, rgba(0,0,0,.2), transparent 22% 78%, rgba(0,0,0,.16)); }
+  .spine small { flex: none; font: 400 11px/1 var(--type); }
+  .front, .back { width: var(--w); transform-origin: 0 50%; transform: rotateY(90deg); }
+  .front { left: 100%; padding: calc(var(--w) * .1) calc(var(--w) * .09) calc(var(--w) * .09) calc(var(--w) * .13); display: flex; flex-direction: column; gap: 12px; background-image: linear-gradient(90deg, rgba(0,0,0,.2), transparent 3%, rgba(0,0,0,.14) 5%, transparent 7%); }
+  .front b { position: relative; font: 500 calc(var(--w) * .118)/1.06 var(--head); letter-spacing: -.015em; text-wrap: balance; }
+  .front small { position: relative; font: 400 12px/1.4 var(--type); }
+  .front svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .55; }
+  .back { left: 0; background-image: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.25)); }
+
+  @media (prefers-reduced-motion: reduce) { .page.on { animation: none; } .book, .book > div, #bar, #links a, #ribbon { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="me" href="#">Mike Furr</a>
+  <a class="out" href="https://github.com/mikefurr94" target="_blank" rel="noopener">GitHub</a>
+  <a class="out" href="https://www.linkedin.com/in/mike-furr/" target="_blank" rel="noopener">LinkedIn</a>
+  <button id="theme">Dark mode</button>
+</header>
+
+<main>
+<section class="page wrap" data-name="home">
+  <h1>Mike Furr</h1>
+  <p class="small">Senior product manager, AI and clinical products / Philadelphia</p>
+  <ol class="toc" id="toc" aria-label="Contents"></ol>
+</section>
+
+<section class="page wrap" data-name="about">
+  <h1>About</h1>
+  <div class="prose">
+    <p>I’m a senior product manager just outside Philadelphia, and I build AI tools that clinicians use every day.</p>
+    <p>I trained as a mechanical and biomedical engineer, then spent most of my career turning promising AI into products people can rely on at work. I’ve done that at startups, going from nothing to a first clinical site, and on an established product with thousands of users.</p>
+    <p>I like to stay hands-on. I prototype with Claude Code, so I can put something real in front of clinicians early and learn from what they do with it.</p>
+    <p>I played D1 tennis at Delaware. These days I keep up with my training in <a href="#projects">an app I built</a>, and I usually have <a href="#bookshelf">a book</a> going.</p>
+  </div>
+</section>
+
+<!-- Highlights first, then work projects, then personal ones -->
+<section class="page wrap" data-name="projects">
+  <h1>Projects</h1>
+  <p>I’m a senior product manager who builds AI products for clinicians and their patients. I’ve shipped <b>web and mobile apps</b>, from the first interview through launch.</p>
+
+  <h2>What I’ve shipped</h2>
+  <!-- Each card is a type of product, with the technology behind it in the line below. Keep new ones the same. -->
+  <ul class="covers">
+    <li style="--c:#1a2a6c; --ink:#f1f2ea"><b>AI assistants</b>Agentic AI that books clinician visits and plans routes live</li>
+    <li style="--c:#d3b552; --ink:#1f1c0c"><b>Ambient scribes</b>AI that listens to behavioral health sessions and drafts the progress note</li>
+    <li style="--c:#59692f; --ink:#ffffff"><b>Medical imaging</b>Computer vision that measures wounds from photos taken on a phone</li>
+    <li style="--c:#afbdf5; --ink:#0f1738"><b>EHR integrations</b>FHIR and HL7 connections that sync both ways with Epic, Cerner and more</li>
+    <li style="--c:#1f5a55; --ink:#ffffff"><b>Data products</b>Snowflake reporting that’s self-serve across 140+ customer connections</li>
+    <li style="--c:#a9b665; --ink:#1a2312"><b>Care plans</b>AI that turns a patient’s risk level into a plan for their care</li>
+  </ul>
+
+  <h2>Impact highlights</h2>
+  <!-- Each pill is the company where the number comes from -->
+  <ul class="nums">
+    <li><span class="pill">Radicle Health</span><b>Under 5%</b>word error rate when AI transcribes a standard behavioral health session</li>
+    <li><span class="pill">Radicle Health</span><b>30%</b>lower cost to produce an AI progress note</li>
+    <li><span class="pill">Net Health</span><b>48.5%</b>lower error rate with AI wound imaging than measuring by hand</li>
+    <li><span class="pill">Net Health</span><b>12–15 sec</b>to scan and measure a wound that wraps around a limb, down from minutes</li>
+  </ul>
+
+  <h2>At work</h2>
+  <article class="job">
+    <h3><span>Agentic scheduling</span><i></i><small>2026</small></h3>
+    <p class="small">Pre-launch health tech startup / Product builder</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Scheduling clinician visits means juggling people’s preferences with where everyone is and how long they’ll spend driving.</dd></div>
+      <div><dt>Approach</dt><dd>I interviewed clinicians with the co-founder, then designed and built an AI assistant that books visits and plans routes live. I tested it with AI QA agents and shipped the code myself.</dd></div>
+      <div><dt>Impact</dt><dd>The company’s <b>entire scheduling module</b>, shipped by <b>one builder</b>.</dd></div>
+    </dl>
+  </article>
+
+  <article class="job">
+    <h3><span>AI progress notes</span><i></i><small>2025 – now</small></h3>
+    <p class="small">Radicle Health / Technical product manager</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Ambient AI can listen to a behavioral health session and draft the note, but only if clinicians can trust what it writes.</dd></div>
+      <div><dt>Approach</dt><dd>I used Claude Code to find where the pipeline was losing accuracy, led the move to a new transcription setup, and built an AI tool that scores note quality.</dd></div>
+      <div><dt>Impact</dt><dd>Word error rate <b>under 5%</b> on standard sessions, at <b>30% lower cost</b>.</dd></div>
+    </dl>
+  </article>
+
+  <article class="job">
+    <h3><span>AI value-based care platform</span><i></i><small>2025</small></h3>
+    <p class="small">Tissue Health Plus / Senior product manager / Web and mobile</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Value-based care rewards healing over visit volume. A new startup needed a product to help clinicians deliver it for high-risk wound patients.</dd></div>
+      <div><dt>Approach</dt><dd>I led it from zero to launch on mobile and web. I defined how the AI turns a patient’s risk level into a care plan, and added shared charting so clinicians and medical assistants could document together.</dd></div>
+      <div><dt>Impact</dt><dd>Launched to <b>30 to 40 clinicians</b> at the first site, saving <b>several minutes a visit</b>.</dd></div>
+    </dl>
+  </article>
+
+  <article class="job">
+    <h3><span>Circumferential wound imaging</span><i></i><small>2021 – 2025</small></h3>
+    <p class="small">Net Health | Tissue Analytics / Product manager / Web, iOS and Android</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Wounds that wrap around an arm or leg don’t fit in one photo. Clinicians had to bend rulers around them, which was slow, inconsistent and uncomfortable for patients.</dd></div>
+      <div><dt>Approach</dt><dd>I led a phased build with data science and engineering. We tested video capture on site with clinicians and learned it was too slow, so we added a model on the phone that shows the image stitching together live, like taking a panorama. The full measurement then runs in the cloud.</dd></div>
+      <div><dt>Impact</dt><dd>Scanning and measuring a wound went from minutes to <b>12 to 15 seconds</b>, with a <b>48.5% lower error rate</b> than by hand. Results were accurate enough for the patient’s chart, and it helped close the company’s <b>biggest outpatient deal</b>.</dd></div>
+    </dl>
+    <p class="go"><a href="https://www.nethealth.com/blog/circumferential-imaging-wound-care-ai-innovation/" target="_blank" rel="noopener">See how it works on Net Health’s blog</a></p>
+  </article>
+
+  <h2>On my own</h2>
+  <article class="job">
+    <h3><span>Training Log</span><i></i><small>2026</small></h3>
+    <p class="small">Built with Claude Code</p>
+    <p>A habit and training tracker. It pulls in my activities from Strava, predicts my race times from recent runs, and has an AI coach that writes training plans I can edit and add to my calendar.</p>
+    <p style="margin-top:10px">I also prototyped a data pipeline and warehouse for it in MotherDuck.</p>
+    <p class="go"><a href="https://github.com/mikefurr94/training-log" target="_blank" rel="noopener">See the code</a></p>
+  </article>
+
+  <article class="job">
+    <h3><span>Recommendation Engine</span><i></i><small>2026</small></h3>
+    <p class="small">Built with Claude Code</p>
+    <p>Tell it a few recent favorites and Claude suggests what to watch, read or eat next, using the lists I keep in Notion.</p>
+    <p class="go"><a href="https://github.com/mikefurr94/RecommendationEngine" target="_blank" rel="noopener">See the code</a></p>
+  </article>
+</section>
+
+<!-- Kept short. Project details live on the Projects page. -->
+<section class="page wrap" data-name="resume">
+  <h1>Resume</h1>
+  <p>Product manager who ships AI into clinical workflows. Engineer by training, and I prototype with Claude Code to get from idea to validated concept in days.</p>
+
+  <h2>Experience</h2>
+  <article class="job">
+    <h3><span>Health tech startup</span><i></i><small>2026</small></h3>
+    <p class="small">Product builder, contract / Pre-launch</p>
+    <ul>
+      <li>Designed and built the company’s scheduling module from scratch with Claude Design and Claude Code</li>
+      <li>Owned it end to end: clinician interviews, requirements, build, testing with AI QA agents and shipping</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <h3><span>Radicle Health</span><i></i><small>Nov 2025 – now</small></h3>
+    <p class="small">Technical product manager, data, AI and platform</p>
+    <ul>
+      <li>Own product strategy for two teams with <b>14 engineers</b>, covering shared AI, data and platform services</li>
+      <li>Lead AI progress notes for behavioral health clinicians</li>
+      <li>Own the customer-facing data product on Snowflake, powering self-serve reporting across <b>140+ customer connections</b></li>
+      <li>Ran a company AI pilot for product managers, and the team adopted its Claude-generated specs</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <h3><span>Tissue Health Plus</span><i></i><small>Feb – Sep 2025</small></h3>
+    <p class="small">Senior product manager / Startup, closed Sep 2025</p>
+    <ul>
+      <li>Led an AI value-based care platform from zero to launch at the first clinical site, on mobile and web</li>
+      <li>Owned the user experience from research to prototypes, and made core architecture calls with engineering</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <h3><span>Net Health</span><i></i><small>Aug 2021 – Feb 2025</small></h3>
+    <p class="small">Tissue Analytics / Product manager, promoted from associate</p>
+    <ul>
+      <li>Owned the vision and roadmap for an AI imaging product that measures how chronic wounds heal, with <b>10+ engineers</b></li>
+      <li>Launched first-to-market imaging features that drove <b>year-over-year revenue growth</b></li>
+      <li>Led two-way integrations with Epic, Cerner and other major health record systems</li>
+      <li>Managed <b>4 product and UX team members</b>, and rolled out quarterly OKRs across <b>7 products</b></li>
+      <li>Set up usage analytics across <b>5,000+ users</b> to guide experiments and growth decisions</li>
+    </ul>
+  </article>
+
+  <article class="job">
+    <h3><span>Deloitte</span><i></i><small>Jul 2016 – Jul 2018</small></h3>
+    <p class="small">Tech consultant</p>
+    <ul>
+      <li>Led a high-priority project to modernize a <b>50+ year-old government platform</b></li>
+      <li>Moved the technical team from waterfall to Agile, and defined product requirements with client stakeholders</li>
+      <li>Earned the <b>highest achievable rating</b> as a first-year campus hire</li>
+    </ul>
+  </article>
+
+  <h2>Other experience</h2>
+  <article class="job brief">
+    <h3><span>Archimedic</span><i></i><small>2020 – 2021</small></h3>
+    <p class="small">Engineer and program manager / Took early-stage medtech from concept to production</p>
+  </article>
+
+  <article class="job brief">
+    <h3><span>RightAir</span><i></i><small>2019 – 2020</small></h3>
+    <p class="small">R&amp;D engineer / Built an AI model that detects breathing patterns, for a COPD wearable</p>
+  </article>
+
+  <article class="job brief">
+    <h3><span>Medtronic</span><i></i><small>2019</small></h3>
+    <p class="small">Graduate intern / Process development for a pediatric heart valve delivery system</p>
+  </article>
+
+  <h2>Education</h2>
+  <article class="job brief">
+    <h3><span>University of Pennsylvania</span><i></i><small>2019</small></h3>
+    <p class="small">MS Bioengineering</p>
+  </article>
+
+  <article class="job brief">
+    <h3><span>University of Delaware</span><i></i><small>2016</small></h3>
+    <p class="small">BS Mechanical Engineering / D1 varsity tennis captain</p>
+  </article>
+
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>AI</dt><dd>LLM and ambient AI products, speech-to-text quality, computer vision, agentic workflows, Claude Code, Claude Design</dd></div>
+    <div><dt>Healthcare</dt><dd>FHIR, HL7, Redox, Epic and Cerner integrations, value-based care, clinical trials, behavioral health</dd></div>
+    <div><dt>Product</dt><dd>Continuous discovery, OKRs, experimentation, product analytics</dd></div>
+    <div><dt>Data</dt><dd>Snowflake, dbt, Fivetran, SQL, Python</dd></div>
+  </dl>
+</section>
+
+<section class="page" data-name="bookshelf">
+  <div class="wrap" style="padding-top:0"><h1>Bookshelf</h1>
+    <p>Books I’ve read on work, AI and building products.</p></div>
+  <div id="shelf" role="listbox" aria-label="Books" tabindex="0"></div>
+  <div class="turn"><button id="prev">← Back</button><div aria-live="polite"><span id="now"></span><p class="small" id="byline"></p></div><button id="next">Next →</button></div>
+</section>
+
+<section class="page wrap" data-name="contact">
+  <h1>Contact</h1>
+  <p>I’m always happy to talk about AI in healthcare or building products.</p>
+  <a class="btn" href="mailto:msfurr94@gmail.com">Email me</a>
+  <p class="small">msfurr94@gmail.com</p>
+  <ul class="toc">
+    <li><a href="https://www.linkedin.com/in/mike-furr/" target="_blank" rel="noopener"><span>LinkedIn</span><i></i><small>mike-furr</small></a></li>
+    <li><a href="https://github.com/mikefurr94" target="_blank" rel="noopener"><span>GitHub</span><i></i><small>mikefurr94</small></a></li>
+  </ul>
+</section>
+</main>
+
+<!-- The menu. Edit the page names here; the contents list on the home page is built from this one. -->
+<nav id="bar" aria-label="Pages">
+  <ol id="links">
+    <li id="ribbon" aria-hidden="true"></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#bookshelf">Bookshelf</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</nav>
+
+<!-- The books on the shelf, newest first.
+     Each line is [title, author, "reading" or the month finished (blank if unknown), stars (0 if unrated)]. -->
+<script type="application/json" id="data">
+[
+["I Am Not a Robot","Joanna Stern","2026-08",4],
+["Enshittification","Cory Doctorow","2026-04",3],
+["Make Time","Jake Knapp & John Zeratsky","2025-12",4],
+["The Score Takes Care of Itself","Bill Walsh","2025-10",3],
+["The Everything Store","Brad Stone","2025-07",2],
+["Inspired","Marty Cagan","2024-10",4],
+["Atomic Habits","James Clear","",0],
+["Range","David Epstein","",0],
+["Deep Work","Cal Newport","",0],
+["Essentialism","Greg McKeown","",0],
+["Grit","Angela Duckworth","",0],
+["Think Again","Adam Grant","",0],
+["Never Split the Difference","Chris Voss","",0]
+]
+</script>
+<script>
+{
+  // Light/dark button: starts from the computer's setting
+  const root = document.documentElement, btn = document.getElementById('theme');
+  const set = t => { root.dataset.theme = t; btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; };
+  set(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  btn.onclick = () => set(root.dataset.theme === 'dark' ? 'light' : 'dark');
+}
+</script>
+<script>
+{
+  // ---------- Pages ----------
+  // The address decides the page: #projects at the end shows Projects, and no # shows the contents page.
+  const root = document.documentElement, ribbon = document.getElementById('ribbon');
+  const links = [...document.querySelectorAll('#links a')], pages = [...document.querySelectorAll('.page')];
+  document.getElementById('toc').innerHTML = links.map((a, i) => `<li><a href="${a.hash}"><span>${a.textContent}</span><i></i><small>${i + 1}</small></a></li>`).join('');
+
+  // Put the ribbon behind the current page's name. It only slides when moving from one page to another.
+  const mark = slide => {
+    const a = links.find(l => l.hasAttribute('aria-current'));
+    if (!a) return;
+    ribbon.style.transition = slide ? '' : 'none';
+    ribbon.style.left = a.parentNode.offsetLeft + 'px';
+    ribbon.style.width = a.offsetWidth + 'px';
+  };
+
+  let at = null;
+  const go = () => {
+    const found = pages.findIndex(p => '#' + p.dataset.name === location.hash), to = Math.max(found, 0), was = at;
+    if (to === was) return;
+    at = to;
+    const page = pages[to], name = page.dataset.name, title = page.querySelector('h1');
+    root.style.setProperty('--from', was === null ? '0' : to > was ? '70px' : '-70px');
+    root.dataset.page = name;
+    pages.forEach(p => p.classList.toggle('on', p === page));
+    links.forEach(a => a.hash === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    document.title = to ? title.textContent + ' / Mike Furr' : 'Mike Furr';
+    mark(was > 0);
+    scrollTo(0, 0);
+    if (was !== null) { title.tabIndex = -1; title.focus({ preventScroll: true }); }   // so screen readers announce the new page
+  };
+  addEventListener('hashchange', go);
+  addEventListener('resize', () => mark(false));
+  document.fonts.ready.then(() => mark(false));   // names change width once the fonts arrive
+  go();
+}
+</script>
+<script>
+{
+  // ---------- Bookshelf ----------
+  const $ = id => document.getElementById(id), shelf = $('shelf');
+  const books = JSON.parse($('data').textContent).map(([title, author, when, stars]) => ({ title, author, when, stars }));
+  const n = books.length;
+  let at = 0;   // which book is facing out
+
+  // Cover colors, [background, text]. Stepping by 3 keeps neighbors from matching.
+  const colors = [['#1a2a6c', '#f1f2ea'], ['#a9b665', '#1a2312'], ['#f5f3e6', '#0f1738'], ['#3a5490', '#ffffff'],
+                  ['#33431f', '#eceee4'], ['#afbdf5', '#0f1738'], ['#d3b552', '#1f1c0c'], ['#59692f', '#ffffff']];
+  // Simple line drawings for the covers, since these aren't the real cover designs
+  const art = [
+    [20, 40, 60, 80, 100, 120].map(r => `<circle cx="200" cy="200" r="${r}"/>`).join(''),
+    [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M0 ${110 + i * 13}C60 ${60 + i * 16} 130 ${160 + i * 8} 200 ${80 + i * 15}"/>`).join(''),
+    [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 27} 200V${170 - i * 14}h27"/>`).join(''),
+    [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<path d="M100 200L${i * 25} 90"/>`).join(''),
+  ];
+
+  books.forEach((b, i) => {
+    const el = b.el = document.createElement('div');
+    const [c, ink] = colors[(i * 3) % colors.length], long = b.title.length > 26;
+    // Sizes vary a little so it looks like a real shelf. They're made up, not real page counts.
+    b.t = (long ? 50 : 36) + (b.title.length * 7) % 13;
+    b.h = 318 + (b.title.length * 11) % 34;
+    el.className = 'book'; el.id = 'book' + i;
+    el.setAttribute('role', 'option');
+    el.setAttribute('aria-label', `${b.title} by ${b.author}`);
+    el.style.setProperty('--c', c); el.style.setProperty('--ink', ink); el.style.setProperty('--fs', long ? '16px' : '19px');
+    el.innerHTML = `<div><div class="back"></div><div class="spine"><span></span><small></small></div><div class="front"><svg viewBox="0 0 200 200">${art[i % art.length]}</svg><b></b><small></small></div></div>`;
+    el.querySelector('span').textContent = el.querySelector('b').textContent = b.title;
+    el.querySelector('.spine small').textContent = b.author.split(' ').at(-1);
+    el.querySelector('.front small').textContent = b.author;
+    el.onclick = () => { if (!swiped) show(i); };
+    shelf.append(el);
+  });
+
+  // Line the books up on either side of the one facing out. The shelf loops, so there's no first or last.
+  const layout = () => {
+    const k = innerWidth < 640 ? .82 : 1, cover = 236 * k;
+    shelf.style.setProperty('--tall', 352 * k + 'px');
+    const place = (b, x, d) => {
+      // A book going round from one end of the shelf to the other fades in there instead of flying across
+      const jump = Math.abs(x - b.x) > 400 * k; b.x = x;
+      if (jump) { b.el.style.transition = 'none'; b.el.animate({ opacity: [0, 1] }, 400); }
+      b.el.style.zIndex = n - d;   // books nearer the middle sit in front of the ones further out
+      b.el.style.transform = `translateX(${x}px)`;
+      b.el.style.visibility = Math.abs(x) > innerWidth / 2 + 500 ? 'hidden' : '';   // don't draw what's off screen
+      b.el.style.setProperty('--t', b.t * k + 'px'); b.el.style.setProperty('--h', b.h * k + 'px'); b.el.style.setProperty('--w', cover + 'px');
+      if (jump) { b.el.offsetWidth; b.el.style.transition = ''; }
+    };
+    place(books[at], -cover / 2 - books[at].t * k, 0);
+    let right = cover / 2 + 56 * k, left = -right;
+    for (let d = 1; d <= n / 2; d++) {
+      const r = books[(at + d) % n], l = books[(at - d + n) % n];
+      place(r, right, d); right += (r.t + 16) * k;
+      if (l !== r) { left -= l.t * k; place(l, left, d); left -= 16 * k; }
+    }
+  };
+
+  const show = i => {
+    at = (i + n) % n;
+    const b = books[at];
+    books.forEach(o => o.el.setAttribute('aria-selected', o === b));
+    shelf.setAttribute('aria-activedescendant', b.el.id);
+    $('now').textContent = b.title + ' by ' + b.author;
+    const month = b.when && b.when !== 'reading' && new Date(b.when + '-15T12:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    const bits = [b.when === 'reading' ? 'Reading now' : month ? 'Finished ' + month : 'Read'];
+    if (b.stars) bits.push('★'.repeat(b.stars) + '☆'.repeat(5 - b.stars));
+    $('byline').textContent = bits.join('\n');
+    layout();
+  };
+
+  $('prev').onclick = () => show(at - 1);
+  $('next').onclick = () => show(at + 1);
+  shelf.onkeydown = e => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (step) { e.preventDefault(); show(at + step); }
+  };
+
+  // Swipe, drag or scroll sideways: one book per 55px of movement
+  let from = null, swiped = false, rolled = 0;
+  shelf.onpointerdown = e => { from = e.clientX; swiped = false; };
+  addEventListener('pointermove', e => {
+    if (from === null || Math.abs(e.clientX - from) < 55) return;
+    swiped = true; show(at + (e.clientX < from ? 1 : -1)); from = e.clientX;
+  });
+  ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => { from = null; setTimeout(() => swiped = false); }));
+  shelf.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // normal up/down scrolling still moves the page
+    e.preventDefault(); rolled += e.deltaX;
+    if (Math.abs(rolled) > 55) { show(at + Math.sign(rolled)); rolled = 0; }
+  }, { passive: false });
+
+  addEventListener('resize', layout);
+  show(0);
+}
+</script>
+</body>
+</html>
