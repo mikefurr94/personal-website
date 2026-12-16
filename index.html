@@ -8,10 +8,10 @@
      the bottom to move between them. Home is laid out like a book's contents page.
      The bookshelf is inspired by stripe.press, and its list of books is near the bottom of this file. -->
 <!-- What people see when the link is shared or shows up in search -->
-<meta name="description" content="Product manager building AI products for clinicians and their patients.">
+<meta name="description" content="Senior product manager building AI products for clinicians and their patients.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mike Furr">
-<meta property="og:description" content="Product manager building AI products for clinicians and their patients.">
+<meta property="og:description" content="Senior product manager building AI products for clinicians and their patients.">
 <!-- Browser tab icon: the pine bookmark ribbon from the menu -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 2h18v28l-9-7-9 7z' fill='%231f5a55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,11 +59,6 @@
   .small { font: 400 14px/1.5 var(--type); margin-top: 14px; color: var(--soft); }
   button { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 400 14px var(--type); }
   button:hover { text-decoration: underline; }
-  /* Light/dark toggle: shows a sun while dark (click for light) and a moon while light */
-  #theme { display: grid; place-items: center; width: 44px; color: var(--text); }
-  #theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  #theme:hover { color: var(--pop); }
-  :root[data-theme="dark"] #theme .moon, :root:not([data-theme="dark"]) #theme .sun { display: none; }
 
   :focus-visible { outline: 2px solid var(--pop); outline-offset: 4px; }
 
@@ -203,16 +198,13 @@
   <a class="me" href="#top">Mike Furr</a>
   <a class="out" href="https://github.com/mikefurr94" target="_blank" rel="noopener">GitHub</a>
   <a class="out" href="https://www.linkedin.com/in/mike-furr/" target="_blank" rel="noopener">LinkedIn</a>
-  <button id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-  </button>
+  <button id="theme">Light mode</button>
 </header>
 
 <main>
 <section class="page wrap" data-name="home">
   <h1>Mike Furr</h1>
-  <p class="small">Product manager, AI &amp; clinical products / Philadelphia</p>
+  <p class="small">Senior product manager, AI and clinical products / Philadelphia</p>
   <ol class="toc" id="toc" aria-label="Contents"></ol>
 </section>
 
@@ -220,7 +212,7 @@
   <h1>About</h1>
   <div class="prose">
     <p>Hello! 👋🏻</p>
-    <p>I’m a Product Manager just outside Philadelphia, working where healthcare and technology meet. My goal is to build tools that give clinicians time back and help patients get better care.</p>
+    <p>I’m a Senior Product Manager just outside Philadelphia, working where healthcare and technology meet. My goal is to build tools that give clinicians time back and help patients get better care.</p>
     <p>I studied Mechanical and Biomedical Engineering, and I’ve spent my career using that background to connect technical teams with clinical workflows. At both startups and established companies, I’ve built AI-driven products that cut documentation time and get clinicians the right data when they need it most.</p>
     <p>I believe great products fit into how clinicians already work instead of forcing a new structure. That means watching their whole day, not just the time they spend in our tools, and understanding the full environment they work in. AI coding tools help me get even closer to that work. I can turn what I see into a prototype quickly, try it with clinicians, and build the product from scratch alongside them. I’m excited to see how AI keeps changing the way we build.</p>
     <p>Outside of work, you’ll find me running, playing tennis, spending time with my family and our new son, or reading a wide variety of books. Here are <a href="#bookshelf">a few product books</a> I’ve really enjoyed.</p>
@@ -231,7 +223,7 @@
 <!-- Highlights first, then work projects, then personal ones -->
 <section class="page wrap" data-name="projects">
   <h1>Projects</h1>
-  <p>I’m a product manager who builds AI products for clinicians and their patients. I’ve shipped <b>web and mobile apps</b>, from the first interview through launch.</p>
+  <p>I’m a senior product manager who builds AI products for clinicians and their patients. I’ve shipped <b>web and mobile apps</b>, from the first interview through launch.</p>
 
   <h2>What I’ve shipped</h2>
   <!-- Each card is a type of product, with the technology behind it in the line below. Keep new ones the same. -->
@@ -249,8 +241,7 @@
   <ul class="nums">
     <!-- TODO CONFIRM: "under 5% vs. over 40% manual" vs. "48.5% lower error rate than manual". Use only one. -->
     <li><span class="pill">Net Health</span><b>8 sec</b>on-device wound scan, with an error rate under 5% vs. over 40% for manual measurement</li>
-    <li><span class="pill">Net Health</span><b>180 sites</b>after I led go-live for the biggest deal of 2023/24, up from 2–3 pilot sites and doubling image volume</li>
-    <li><span class="pill">Net Health</span><b>Nearly on target</b>new bookings, up from 50% below target after an ICP and OKR reset</li>
+    <li><span class="pill">Net Health</span><b>180 sites</b>after I led the product side of go-live for the biggest deal of 2023/24, up from 2–3 pilot sites and doubling image volume</li>
     <!-- TODO CONFIRM: live site said 30% cost reduction -->
     <li><span class="pill">Radicle Health</span><b>Over 50%</b>lower AI transcription costs</li>
     <!-- TODO CONFIRM: live site said under 5% word error rate -->
@@ -307,7 +298,6 @@
         <li>“Too slow” NPS complaints dropped from 50% to <b>under 25%</b></li>
         <li>At-risk accounts fell from about 10 to 2–3</li>
         <li>NPS rose <b>15–20 points</b></li>
-        <li>New bookings went from 50% below target to <b>nearly on target</b></li>
       </ul></dd></div>
     </dl>
   </article>
@@ -345,6 +335,16 @@
     </dl>
   </article>
 
+  <article class="job">
+    <h3><span>Agentic scheduling</span><i></i><small>2026</small></h3>
+    <p class="small">Pre-launch health tech startup / Product builder</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Scheduling clinician visits means juggling people’s preferences with where everyone is and how long they’ll spend driving.</dd></div>
+      <div><dt>Approach</dt><dd>I interviewed clinicians with the co-founder, then designed and built an AI assistant that books visits and plans routes live. I tested it with AI QA agents and shipped the code myself.</dd></div>
+      <div><dt>Impact</dt><dd>The company’s <b>entire scheduling module</b>, shipped by <b>one builder</b>.</dd></div>
+    </dl>
+  </article>
+
   <h2>On my own</h2>
   <article class="job">
     <h3><span>Training Log</span><i></i><small>2026</small></h3>
@@ -369,8 +369,7 @@
 
   <h2>Experience</h2>
   <article class="job">
-    <!-- TODO CONFIRM: Radicle start date, Sep 2025 vs Nov 2025 -->
-    <h3><span>Radicle Health</span><i></i><small>Sep 2025 – now</small></h3>
+    <h3><span>Radicle Health</span><i></i><small>Nov 2025 – now</small></h3>
     <p class="small">Technical product manager, data, AI and platform</p>
     <ul>
       <li>Own product strategy for two teams with <b>14 engineers</b>, covering shared AI, data and platform services</li>
@@ -531,8 +530,7 @@
 {
   // Light/dark button. The site starts dark, set on the <html> tag at the top so it never flashes light first.
   const root = document.documentElement, btn = document.getElementById('theme');
-  // The button is an icon (sun in dark mode, moon in light), so its label says what clicking it does
-  const set = t => { root.dataset.theme = t; const l = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; btn.setAttribute('aria-label', l); btn.title = l; };
+  const set = t => { root.dataset.theme = t; btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; };
   btn.onclick = () => set(root.dataset.theme === 'dark' ? 'light' : 'dark');
 }
 </script>
