@@ -8,10 +8,10 @@
      the bottom to move between them. Home is laid out like a book's contents page.
      The bookshelf is inspired by stripe.press, and its list of books is near the bottom of this file. -->
 <!-- What people see when the link is shared or shows up in search -->
-<meta name="description" content="Senior product manager building AI products for clinicians and their patients.">
+<meta name="description" content="Product manager building AI products for clinicians and their patients.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mike Furr">
-<meta property="og:description" content="Senior product manager building AI products for clinicians and their patients.">
+<meta property="og:description" content="Product manager building AI products for clinicians and their patients.">
 <!-- Browser tab icon: the pine bookmark ribbon from the menu -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 2h18v28l-9-7-9 7z' fill='%231f5a55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,11 @@
   .small { font: 400 14px/1.5 var(--type); margin-top: 14px; color: var(--soft); }
   button { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 400 14px var(--type); }
   button:hover { text-decoration: underline; }
+  /* Light/dark toggle: shows a sun while dark (click for light) and a moon while light */
+  #theme { display: grid; place-items: center; width: 44px; color: var(--text); }
+  #theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #theme:hover { color: var(--pop); }
+  :root[data-theme="dark"] #theme .moon, :root:not([data-theme="dark"]) #theme .sun { display: none; }
 
   :focus-visible { outline: 2px solid var(--pop); outline-offset: 4px; }
 
@@ -93,8 +98,8 @@
   .covers, .nums { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-size: 15px; line-height: 1.45; }
   .covers li { min-height: 148px; padding: 18px 16px 16px 24px; border-radius: 3px; background: var(--c) linear-gradient(90deg, rgba(0,0,0,.2), transparent 4%, rgba(0,0,0,.14) 6%, transparent 8%); color: var(--ink); }
   .covers b, .nums b { display: block; font: 500 23px/1.15 var(--head); letter-spacing: -.01em; margin-bottom: 8px; }
-  .nums { grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .nums b { font-size: 34px; color: var(--pop); white-space: nowrap; margin-bottom: 4px; }
+  .nums { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .nums b { font-size: 34px; color: var(--pop); margin-bottom: 4px; }
   .pill { display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid currentColor; font: 400 12px/1.5 var(--type); white-space: nowrap; }
   @media (max-width: 640px) { .covers, .nums { grid-template-columns: 1fr 1fr; } .covers li { padding: 16px 12px 14px 20px; } .covers b { font-size: 21px; } }
   .job { padding-top: 36px; }
@@ -194,17 +199,20 @@
 </head>
 <body>
 <canvas id="ink" aria-hidden="true"></canvas>
-<header class="wrap top">
-  <a class="me" href="#">Mike Furr</a>
+<header class="wrap top" id="top">
+  <a class="me" href="#top">Mike Furr</a>
   <a class="out" href="https://github.com/mikefurr94" target="_blank" rel="noopener">GitHub</a>
   <a class="out" href="https://www.linkedin.com/in/mike-furr/" target="_blank" rel="noopener">LinkedIn</a>
-  <button id="theme">Light mode</button>
+  <button id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
 </header>
 
 <main>
 <section class="page wrap" data-name="home">
   <h1>Mike Furr</h1>
-  <p class="small">Senior product manager, AI and clinical products / Philadelphia</p>
+  <p class="small">Product manager, AI &amp; clinical products / Philadelphia</p>
   <ol class="toc" id="toc" aria-label="Contents"></ol>
 </section>
 
@@ -212,7 +220,7 @@
   <h1>About</h1>
   <div class="prose">
     <p>Hello! 👋🏻</p>
-    <p>I’m a Senior Product Manager just outside Philadelphia, working where healthcare and technology meet. My goal is to build tools that give clinicians time back and help patients get better care.</p>
+    <p>I’m a Product Manager just outside Philadelphia, working where healthcare and technology meet. My goal is to build tools that give clinicians time back and help patients get better care.</p>
     <p>I studied Mechanical and Biomedical Engineering, and I’ve spent my career using that background to connect technical teams with clinical workflows. At both startups and established companies, I’ve built AI-driven products that cut documentation time and get clinicians the right data when they need it most.</p>
     <p>I believe great products fit into how clinicians already work instead of forcing a new structure. That means watching their whole day, not just the time they spend in our tools, and understanding the full environment they work in. AI coding tools help me get even closer to that work. I can turn what I see into a prototype quickly, try it with clinicians, and build the product from scratch alongside them. I’m excited to see how AI keeps changing the way we build.</p>
     <p>Outside of work, you’ll find me running, playing tennis, spending time with my family and our new son, or reading a wide variety of books. Here are <a href="#bookshelf">a few product books</a> I’ve really enjoyed.</p>
@@ -223,7 +231,7 @@
 <!-- Highlights first, then work projects, then personal ones -->
 <section class="page wrap" data-name="projects">
   <h1>Projects</h1>
-  <p>I’m a senior product manager who builds AI products for clinicians and their patients. I’ve shipped <b>web and mobile apps</b>, from the first interview through launch.</p>
+  <p>I’m a product manager who builds AI products for clinicians and their patients. I’ve shipped <b>web and mobile apps</b>, from the first interview through launch.</p>
 
   <h2>What I’ve shipped</h2>
   <!-- Each card is a type of product, with the technology behind it in the line below. Keep new ones the same. -->
@@ -232,59 +240,109 @@
     <li style="--c:#d3b552; --ink:#1f1c0c"><b>Ambient scribes</b>AI that listens to behavioral health sessions and drafts progress notes</li>
     <li style="--c:#59692f; --ink:#ffffff"><b>Medical imaging</b>Computer vision that measures wounds from photos taken on a phone</li>
     <li style="--c:#afbdf5; --ink:#0f1738"><b>EHR integrations</b>FHIR and HL7 connections that sync both ways with Epic, Cerner and more</li>
-    <li style="--c:#1f5a55; --ink:#ffffff"><b>Data products</b>Snowflake reporting that’s self-serve across 140+ customer connections</li>
+    <li style="--c:#1f5a55; --ink:#ffffff"><b>Data products</b>Self-serve Snowflake reporting for customers</li>
     <li style="--c:#a9b665; --ink:#1a2312"><b>Care plans</b>AI that turns a patient’s risk level into a plan for their care</li>
   </ul>
 
   <h2>Impact highlights</h2>
-  <!-- Each pill is the company where the number comes from -->
+  <!-- Each pill is the company where the number comes from. Only use numbers Mike has a source for. -->
   <ul class="nums">
-    <li><span class="pill">Radicle Health</span><b>Under 5%</b>word error rate when AI transcribes a standard behavioral health session</li>
-    <li><span class="pill">Radicle Health</span><b>30%</b>cost reduction in the AI transcription pipeline, with no loss in quality</li>
-    <li><span class="pill">Net Health</span><b>49%</b>lower error rate with AI wound imaging than measuring by hand</li>
-    <li><span class="pill">Net Health</span><b>12–15 sec</b>to scan and measure a complex wound, down from minutes</li>
+    <!-- TODO CONFIRM: "under 5% vs. over 40% manual" vs. "48.5% lower error rate than manual". Use only one. -->
+    <li><span class="pill">Net Health</span><b>8 sec</b>on-device wound scan, with an error rate under 5% vs. over 40% for manual measurement</li>
+    <li><span class="pill">Net Health</span><b>180 sites</b>after I led go-live for the biggest deal of 2023/24, up from 2–3 pilot sites and doubling image volume</li>
+    <li><span class="pill">Net Health</span><b>Nearly on target</b>new bookings, up from 50% below target after an ICP and OKR reset</li>
+    <!-- TODO CONFIRM: live site said 30% cost reduction -->
+    <li><span class="pill">Radicle Health</span><b>Over 50%</b>lower AI transcription costs</li>
+    <!-- TODO CONFIRM: live site said under 5% word error rate -->
+    <li><span class="pill">Radicle Health</span><b>Under 10%</b>word error rate for AI transcription in English and Spanish</li>
+    <li><span class="pill">Tissue Health Plus</span><b>Under 2 weeks</b>to ship a CTP guidance workflow for a 30–40 clinician go-live</li>
   </ul>
 
   <h2>At work</h2>
+  <!-- Every case study follows Problem, Decision, How, Outcome -->
   <article class="job">
-    <h3><span>Agentic scheduling</span><i></i><small>2026</small></h3>
-    <p class="small">Pre-launch health tech startup / Product builder</p>
+    <h3><span>Measuring wounds that don’t fit in one photo</span><i></i><small>2021 – 2025</small></h3>
+    <p class="small">Net Health | Tissue Analytics / Product manager</p>
     <dl>
-      <div><dt>Problem</dt><dd>Scheduling clinician visits means juggling people’s preferences with where everyone is and how long they’ll spend driving.</dd></div>
-      <div><dt>Approach</dt><dd>I interviewed clinicians with the co-founder, then designed and built an AI assistant that books visits and plans routes live. I tested it with AI QA agents and shipped the code myself.</dd></div>
-      <div><dt>Impact</dt><dd>The company’s <b>entire scheduling module</b>, shipped by <b>one builder</b>.</dd></div>
-    </dl>
-  </article>
-
-  <article class="job">
-    <h3><span>AI progress notes</span><i></i><small>2025 – now</small></h3>
-    <p class="small">Radicle Health / Technical product manager</p>
-    <dl>
-      <div><dt>Problem</dt><dd>Ambient AI can listen to a behavioral health session and draft the note, but only if clinicians can trust what it writes.</dd></div>
-      <div><dt>Approach</dt><dd>I used Claude Code to find where the pipeline was losing accuracy, led the move to a new transcription setup, and built an AI tool that scores note quality.</dd></div>
-      <div><dt>Impact</dt><dd>Word error rate <b>under 5%</b> on standard sessions, with a <b>30% cost reduction</b> and no loss in quality.</dd></div>
-    </dl>
-  </article>
-
-  <article class="job">
-    <h3><span>AI value-based care platform</span><i></i><small>2025</small></h3>
-    <p class="small">Tissue Health Plus / Senior product manager / Web and mobile</p>
-    <dl>
-      <div><dt>Problem</dt><dd>Value-based care rewards healing over visit volume. A new startup needed a product to help clinicians deliver it for high-risk wound patients.</dd></div>
-      <div><dt>Approach</dt><dd>I led it from zero to launch on mobile and web, including AI care plans based on each patient’s risk. I also built a workflow for Cellular Tissue Products, the skin substitutes used on hard-to-heal wounds. Its AI guidance helped clinicians see when one was necessary and what it took to get it reimbursed.</dd></div>
-      <div><dt>Impact</dt><dd>Even in a limited launch to <b>30 to 40 clinicians</b>, the workflow led to <b>significant savings</b> by avoiding denied claims and unnecessary treatments.</dd></div>
-    </dl>
-  </article>
-
-  <article class="job">
-    <h3><span>Circumferential wound imaging</span><i></i><small>2021 – 2025</small></h3>
-    <p class="small">Net Health | Tissue Analytics / Product manager / Web, iOS and Android</p>
-    <dl>
-      <div><dt>Problem</dt><dd>Wounds that wrap around an arm or leg don’t fit in one photo. Clinicians had to use measuring tape, and each one did it differently, so the results were very inconsistent.</dd></div>
-      <div><dt>Approach</dt><dd>I led a phased build with data science and engineering. We tested video capture on site with clinicians and learned it was too slow, so we added a model on the phone that shows the image stitching together live, like taking a panorama.</dd></div>
-      <div><dt>Impact</dt><dd>Scanning and measuring a wound went from minutes to <b>12 to 15 seconds</b>, with a <b>49% lower error rate</b> than by hand. Wound care leaders approved the clinical quality of the stitched photos, and it helped close the company’s <b>biggest outpatient deal</b>.</dd></div>
+      <div><dt>Problem</dt><dd>Wounds that wrap around a limb can’t be captured in one image, so tracking their healing was guesswork. Clinicians split them into multiple wounds, patients sat through long manual measurement, and documentation gaps put hospitals at risk of CMS penalties.</dd></div>
+      <div><dt>Decision</dt><dd>Buying a vendor solution (Astrivis) was the fast option. I pushed to build in-house because clinicians needed live capture guidance. That avoided about $75K a year in licensing plus a $50K setup fee, and gave us an 8-second scan instead of the vendor’s 45.</dd></div>
+      <div><dt>How</dt><dd>A phased build with data science and engineering: on-site video capture tests against an 80%+ accuracy bar, then capture guidance, then live in-app guidance on an on-device model.</dd></div>
+      <div><dt>Outcome</dt><dd><ul>
+        <li><b>8-second</b> scan</li>
+        <!-- TODO CONFIRM: or "48.5% lower error rate than manual" -->
+        <li>Error rate <b>under 5%</b> vs. over 40% for manual measurement</li>
+        <li>Repeat measurements within 5–10% of each other, vs. up to 25–30% for manual</li>
+        <li>Clinicians approved the output for the patient chart</li>
+        <li>A key factor in closing our <b>biggest deal of 2023/24</b></li>
+      </ul></dd></div>
     </dl>
     <p class="go"><a href="https://www.nethealth.com/blog/circumferential-imaging-wound-care-ai-innovation/" target="_blank" rel="noopener">See how it works on Net Health’s blog</a></p>
+  </article>
+
+  <article class="job">
+    <h3><span>Delaying a go-live to protect our biggest account</span></h3>
+    <p class="small">Net Health | Tissue Analytics / Product manager</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Our biggest new customer was switching to us from a competitor. As more sites came online, image analysis slowed to about 30 seconds at peak hours because the pipeline ran on a single imaging queue.</dd></div>
+      <div><dt>Decision</dt><dd>I took three options to our CFO: launch on schedule with the delays, ship a fix with limited testing, or push the date. I recommended pushing go-live one week to load test properly, then walked the customer’s VP of Digital through the reasoning myself.</dd></div>
+      <div><dt>How</dt><dd>I worked with DevOps and data science to move the imaging pipeline to multiple parallel queues.</dd></div>
+      <div><dt>Outcome</dt><dd><ul>
+        <li>Analysis stayed under about <b>5 seconds</b> even at peak</li>
+        <li>Grew from 2–3 pilot sites to <b>180 sites</b> and doubled our image volume</li>
+        <li>Usage then grew <b>10–20% month over month</b></li>
+        <li>The customer’s VP presented the rollout results alongside me to their C-suite</li>
+      </ul></dd></div>
+    </dl>
+  </article>
+
+  <article class="job">
+    <h3><span>Refocusing a stalled product</span></h3>
+    <p class="small">Net Health | Tissue Analytics / Product manager</p>
+    <dl>
+      <div><dt>Problem</dt><dd>After an acquisition, growth went from 30–40% a year to stalling in 2024. The roadmap chased one-off requests like offline mode and a patient app, while our biggest customer segment struggled with the core workflow. Teams were measured on dates, not impact.</dd></div>
+      <div><dt>Decision</dt><dd>I defined an ICP of mid-size hospital systems, moved the product team to OKRs (later adopted across all 7 Net Health products), and shut down side projects to focus on speed and measurement trust.</dd></div>
+      <div><dt>How</dt><dd>I went on-site with clinicians to find workflow pain, instrumented 5,000+ users in Pendo, and ran a workshop with sales and marketing on the new value proposition.</dd></div>
+      <div><dt>Outcome</dt><dd><ul>
+        <li>Quick capture removed 3 of 10 workflow steps, saving 10–15 seconds per wound</li>
+        <li>“Too slow” NPS complaints dropped from 50% to <b>under 25%</b></li>
+        <li>At-risk accounts fell from about 10 to 2–3</li>
+        <li>NPS rose <b>15–20 points</b></li>
+        <li>New bookings went from 50% below target to <b>nearly on target</b></li>
+      </ul></dd></div>
+    </dl>
+  </article>
+
+  <article class="job">
+    <h3><span>Making ambient AI notes launch-ready</span><i></i><small>2025 – now</small></h3>
+    <p class="small">Radicle Health / Technical product manager</p>
+    <dl>
+      <div><dt>Problem</dt><dd>Our ambient AI pipeline used live transcription on Azure Speech to Text. It was too expensive at scale and not accurate enough in English and Spanish to launch AI-generated clinical notes to customers.</dd></div>
+      <div><dt>Decision</dt><dd>I used Claude Code to analyze the pipeline and pinpoint where accuracy broke down, then led the move to batch transcription on GPT-4o transcribe.</dd></div>
+      <div><dt>How</dt><dd>I built an internal AI evaluation tool that scores note quality across PCP, Psych and CM note types, so quality could be measured instead of guessed.</dd></div>
+      <div><dt>Outcome</dt><dd><ul>
+        <!-- TODO CONFIRM: live site said 30% -->
+        <li>Transcription costs down <b>more than 50%</b></li>
+        <!-- TODO CONFIRM: live site said under 5% -->
+        <li>Word error rate <b>under 10%</b> in both English and Spanish</li>
+        <li>Got cost and quality to the bar for a customer launch</li>
+      </ul></dd></div>
+    </dl>
+  </article>
+
+  <article class="job">
+    <h3><span>AI care plans clinicians would actually use</span><i></i><small>2025</small></h3>
+    <p class="small">Tissue Health Plus / Senior product manager</p>
+    <dl>
+      <div><dt>Problem</dt><dd>As an early-stage value-based care startup, our AI-generated care plans had to be credible to clinicians. But any clinician edit re-ran the optimization, which took about a minute.</dd></div>
+      <div><dt>Decision</dt><dd>After reviewing with the clinical team and leadership, I found clinicians didn’t need instant re-optimization. They needed the final say. So care plans only regenerate weekly or after a significant clinical event.</dd></div>
+      <div><dt>How</dt><dd>I led a cross-functional team (frontend, backend, data engineering) to launch on mobile and web. For our first go-live, I also built a CTP guidance workflow that checks reimbursement requirements and guides product selection and placement.</dd></div>
+      <div><dt>Outcome</dt><dd><ul>
+        <li>Clinicians stayed in control and the workflow stayed fast</li>
+        <li>Ready for the production demo to a value-based care network</li>
+        <li>CTP workflow went from build to production in <b>under 2 weeks</b> for <b>30–40 clinicians</b>, targeting claim denials that could cost up to hundreds of thousands of dollars</li>
+        <li>Billing through the Athena integration worked at go-live</li>
+      </ul></dd></div>
+    </dl>
   </article>
 
   <h2>On my own</h2>
@@ -311,12 +369,13 @@
 
   <h2>Experience</h2>
   <article class="job">
-    <h3><span>Radicle Health</span><i></i><small>Nov 2025 – now</small></h3>
+    <!-- TODO CONFIRM: Radicle start date, Sep 2025 vs Nov 2025 -->
+    <h3><span>Radicle Health</span><i></i><small>Sep 2025 – now</small></h3>
     <p class="small">Technical product manager, data, AI and platform</p>
     <ul>
       <li>Own product strategy for two teams with <b>14 engineers</b>, covering shared AI, data and platform services</li>
       <li>Lead AI progress notes for behavioral health clinicians</li>
-      <li>Own the customer-facing data product on Snowflake, powering self-serve reporting across <b>140+ customer connections</b></li>
+      <li>Own the customer-facing data product on Snowflake, powering self-serve reporting</li>
       <li>Ran a company AI pilot for product managers, and the team adopted its Claude-generated specs</li>
     </ul>
   </article>
@@ -472,7 +531,8 @@
 {
   // Light/dark button. The site starts dark, set on the <html> tag at the top so it never flashes light first.
   const root = document.documentElement, btn = document.getElementById('theme');
-  const set = t => { root.dataset.theme = t; btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode'; };
+  // The button is an icon (sun in dark mode, moon in light), so its label says what clicking it does
+  const set = t => { root.dataset.theme = t; const l = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; btn.setAttribute('aria-label', l); btn.title = l; };
   btn.onclick = () => set(root.dataset.theme === 'dark' ? 'light' : 'dark');
 }
 </script>
